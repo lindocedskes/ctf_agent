@@ -32,6 +32,48 @@
 - `ctf-ai-ml`
 - `ctf-writeup`
 
+## MCP 与 skills 来源
+
+### MCP：HexStrike AI
+
+本项目可以配合 `HexStrike AI` 这一类 MCP 服务一起使用：
+
+- 项目地址：`0x4m4/hexstrike-ai`
+- 作用：把 AI agent 连接到一组可调用的安全工具和自动化能力
+- 适用场景：辅助完成 CTF、靶场、实验环境中的信息收集、HTTP 测试、目录枚举、指纹识别、漏洞验证、二进制分析、云与容器安全检查等工作
+
+对 `ctf_agent` 来说，MCP 不是“替代解题流程”，而是“补充执行能力”：
+
+- 当题目需要稳定地调用外部工具时，MCP 可以减少手工切换命令的成本
+- 当题目已经有明确 exploit 链时，仍然应优先保留最短、最可复现的解题路径
+- 对 CTF 题而言，不建议为了“用了 MCP”而额外引入无关扫描步骤
+
+换句话说，这个仓库的默认思路仍然是：
+
+- 先按题型选择 skill
+- 先做最小必要 triage
+- 再按需要调用 MCP 或本地工具
+
+### skills 来源：ctf-skills
+
+本项目中的 CTF skills 主要参考并吸收了 `ljagiello/ctf-skills` 的公开技能设计：
+
+- 项目地址：`ljagiello/ctf-skills`
+- 覆盖范围：`web`、`pwn`、`crypto`、`reverse`、`forensics`、`osint`、`malware`、`misc`、`ai-ml`、`writeup`
+- 设计价值：把不同题型的常见思路、工具前置条件和第一轮工作流整理成可复用的 skill 入口
+
+但这个仓库不是对上游仓库的原样镜像，而是做了本地化调整：
+
+- 增加了以 `runs/` 为中心的工作目录约定
+- 增加了 `notes.md`、`http/`、`artifacts/`、`loot/` 等落盘习惯
+- 强化了“链接题 / 附件题”两种 intake 方式
+- 把技能使用方式和本项目的 `AGENTS.md`、脚本、模板结合起来
+
+因此，更准确的理解是：
+
+- `ctf-skills` 提供了 skills 体系的公开来源和基础结构
+- `ctf_agent` 在这个基础上补上了本地工作流、目录规范、题目启动方式和复现产物管理
+
 ## 目录结构
 
 ```text
