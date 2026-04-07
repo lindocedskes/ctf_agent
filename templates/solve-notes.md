@@ -5,7 +5,12 @@
 - Challenge:
 - Date:
 - Category:
+- Entry mode:
+- Target:
 - Source path:
+- URL or host:
+- Provided hint:
+- Flag format:
 
 ## Initial Facts
 

@@ -10,9 +10,9 @@ This repository is a local-first workspace for legal CTF and lab challenges.
 
 ## Primary Goal
 
-Turn a challenge directory or attachment into:
+Turn user-provided challenge inputs into:
 
-1. a correct challenge classification
+1. a correct working run with clear metadata
 2. a short, evidence-based solve plan
 3. reproducible notes and artifacts
 4. a compact final writeup when the solve path is confirmed
@@ -21,7 +21,7 @@ Turn a challenge directory or attachment into:
 
 Use the narrowest relevant local skill first:
 
-- `ctf-agent` for first-pass triage and routing when the category is unclear
+- `ctf-agent` for intake, first-pass triage, and routing when category or entry mode is unclear
 - `ctf-web` for HTTP apps, APIs, templates, auth flows, and browser-driven bugs
 - `ctf-pwn` for ELF binaries, loaders, libc pairing, memory corruption, and exploit chains
 - `ctf-reverse` for binary understanding, VM analysis, packed executables, and code comprehension
@@ -35,6 +35,10 @@ Use the narrowest relevant local skill first:
 
 ## Working Rules
 
+- Prefer explicit user-provided category over auto-classification.
+- Treat challenge intake in two modes:
+  - link challenge: typically `web` or `pwn`
+  - attachment challenge: local files or directories under `challenges/`
 - Start with triage before exploitation.
 - Keep notes as observation, hypothesis, verification, and outcome.
 - Prefer reading local source and artifacts before fuzzing or brute force.
@@ -54,13 +58,16 @@ Use the narrowest relevant local skill first:
 
 ## Standard Run Flow
 
-1. Place the target under `challenges/`.
+1. Choose one intake mode:
+   - link challenge: provide category plus URL or host:port
+   - attachment challenge: place files under `challenges/` and provide category
 2. Create a run directory under `runs/` named `YYYYMMDD-<challenge-name>`.
 3. Copy `templates/solve-notes.md` into the run directory as `notes.md`.
-4. Classify the challenge with `scripts/classify-challenge.sh`.
-5. Start with `ctf-agent` when the category is unclear, otherwise jump directly to the category skill.
-6. Keep all key findings in `notes.md`.
-7. When the solve path is stable, draft the final writeup from the matching template or use `ctf-writeup`.
+4. Fill the run metadata with category, target type, source path or URL, and hints.
+5. If the user already knows the category, start directly with that category skill.
+6. Use `ctf-agent` only when category or entry mode is unclear, or when the task spans categories.
+7. Keep all key findings in `notes.md`.
+8. When the solve path is stable, draft the final writeup from the matching template or use `ctf-writeup`.
 
 ## File Conventions
 
