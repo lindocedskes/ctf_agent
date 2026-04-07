@@ -13,20 +13,30 @@ if [[ -z "$name" || -z "$category" || -z "$entry_mode" || -z "$target" ]]; then
   exit 1
 fi
 
+if [[ "$entry_mode" != "link" && "$entry_mode" != "attachment" ]]; then
+  echo "entry-mode must be 'link' or 'attachment'" >&2
+  exit 1
+fi
+
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 run_dir="$(bash "$root/scripts/init-run.sh" "$name")"
 notes="$run_dir/notes.md"
+today="$(date +%F)"
 
-python3 - "$notes" "$category" "$entry_mode" "$target" <<'PY'
+python3 - "$notes" "$name" "$today" "$category" "$entry_mode" "$target" <<'PY'
 from pathlib import Path
 import sys
 
 notes_path = Path(sys.argv[1])
-category = sys.argv[2]
-entry_mode = sys.argv[3]
-target = sys.argv[4]
+challenge = sys.argv[2]
+today = sys.argv[3]
+category = sys.argv[4]
+entry_mode = sys.argv[5]
+target = sys.argv[6]
 
 text = notes_path.read_text()
+text = text.replace("- Challenge:", f"- Challenge: {challenge}", 1)
+text = text.replace("- Date:", f"- Date: {today}", 1)
 text = text.replace("- Category:", f"- Category: {category}", 1)
 text = text.replace("- Entry mode:", f"- Entry mode: {entry_mode}", 1)
 text = text.replace("- Target:", f"- Target: {target}", 1)

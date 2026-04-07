@@ -40,6 +40,8 @@ Use the narrowest relevant local skill first:
   - link challenge: typically `web` or `pwn`
   - attachment challenge: local files or directories under `challenges/`
 - Start with triage before exploitation.
+- For web link challenges, confirm key auth or privilege behavior with a stateless, reproducible request before trusting browser state or shared-cookie tools.
+- Prefer the simplest plausible auth path first when the app exposes obvious boundaries such as login pages, comments, redirects, or role-specific UI.
 - Keep notes as observation, hypothesis, verification, and outcome.
 - Prefer reading local source and artifacts before fuzzing or brute force.
 - Record blocker states explicitly instead of repeating failed attempts.
@@ -64,10 +66,11 @@ Use the narrowest relevant local skill first:
 2. Create a run directory under `runs/` named `YYYYMMDD-<challenge-name>`.
 3. Copy `templates/solve-notes.md` into the run directory as `notes.md`.
 4. Fill the run metadata with category, target type, source path or URL, and hints.
-5. If the user already knows the category, start directly with that category skill.
-6. Use `ctf-agent` only when category or entry mode is unclear, or when the task spans categories.
-7. Keep all key findings in `notes.md`.
-8. When the solve path is stable, draft the final writeup from the matching template or use `ctf-writeup`.
+5. For web link challenges, capture a first-pass set of requests and responses, then save one clean reproduction path for the decisive behavior.
+6. If the user already knows the category, start directly with that category skill.
+7. Use `ctf-agent` only when category or entry mode is unclear, or when the task spans categories.
+8. Keep all key findings in `notes.md`.
+9. When the solve path is stable, draft the final writeup from the matching template or use `ctf-writeup`.
 
 ## File Conventions
 

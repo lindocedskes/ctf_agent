@@ -86,8 +86,9 @@ bash scripts/start-challenge.sh baby-pwn-remote ctf-pwn link host.example.com:31
 这会自动：
 
 - 创建 `runs/YYYYMMDD-<challenge-name>/`
-- 生成 `notes.md`
-- 预填 category / entry mode / target
+- 创建 `artifacts/`、`http/`、`loot/`、`screenshots/`
+- 生成或保留已有 `notes.md`
+- 预填 challenge / date / category / entry mode / target
 
 然后你直接对 Codex 说：
 
@@ -100,6 +101,23 @@ hint：report feature may be important
 flag 格式：flag{...}
 请先做第一轮 recon，再给我最值得验证的漏洞路径。
 ```
+
+如果是 web 链接题，建议把首轮页面抓取先固化到 run 目录：
+
+```bash
+bash scripts/web-link-recon.sh runs/YYYYMMDD-baby-web http://target.example.com
+```
+
+这个脚本默认抓取：
+
+- `/`
+- `/login`
+- `/register`
+- `/index`
+- `/admin`
+- `/robots.txt`
+
+输出会写到 `runs/.../http/`，并生成一个 `summary.txt`，方便先确认状态码、重定向和 `Set-Cookie`。
 
 ## 一个 Web 链接题的完整使用方式
 
@@ -126,7 +144,10 @@ flag 格式：flag{...}
 建议统一放到：
 
 - `runs/YYYYMMDD-baby-web/notes.md`
-- `runs/YYYYMMDD-baby-web/` 下的请求样例、payload、PoC、截图等
+- `runs/YYYYMMDD-baby-web/http/` 下的原始 HTTP 抓取
+- `runs/YYYYMMDD-baby-web/artifacts/` 下的请求样例、payload、PoC
+- `runs/YYYYMMDD-baby-web/loot/` 下的 token、cookie、提取结果
+- `runs/YYYYMMDD-baby-web/screenshots/` 下的截图
 
 ### 4. 解出后整理 writeup
 
@@ -258,6 +279,15 @@ flag 格式：flag{...}
 - Challenge description
 - Provided hint
 - Flag format
+
+## 针对这类 Web 链接题的默认做法
+
+在进入复杂利用前，先完成这几个机械动作：
+
+1. 抓首页和登录相关页面，确认导航、注释、重定向、cookie。
+2. 先验证最短认证路径，例如默认凭据、明显入口、隐藏路由，而不是先假设高复杂漏洞。
+3. 如果浏览器或 HTTP 工具会共享状态，用干净的 `curl` 或新的 cookie jar 再确认一次。
+4. 把最终生效的账号、payload、cookie 和复现命令写进 `notes.md`。
 
 ## 推荐命令
 

@@ -18,6 +18,13 @@
 - Runtime hints:
 - Expected goal:
 
+## Quick Triage
+
+- Landing page:
+- Auth surface:
+- Important routes:
+- State carriers:
+
 ## Observations
 
 - 
@@ -30,14 +37,27 @@
 
 - Command:
 - Result:
+- Evidence path:
 
 ## Working Exploit Or Solve Path
 
 - 
 
+## Artifacts
+
+- HTTP transcript:
+- Payloads or creds:
+- Extracted data:
+
 ## Blockers
 
 - 
+
+## Final Result
+
+- Winning input:
+- Flag:
+- Canonical reproduction:
 
 ## Next Actions
 
