@@ -1,0 +1,3 @@
+display_name: CTF Pwn
+short_description: Structured workflow for CTF pwn challenges
+default_prompt: Analyze this pwn challenge with the ctf-pwn workflow. Start with ELF facts, mitigations, primitives, and the highest-value exploit path.

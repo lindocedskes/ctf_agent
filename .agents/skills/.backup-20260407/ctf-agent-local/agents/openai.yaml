@@ -1,0 +1,3 @@
+display_name: CTF Agent
+short_description: Structured CTF triage and solve workflow
+default_prompt: Analyze this CTF challenge with the ctf-agent workflow. Start with classification and triage, then give the highest-value next steps.

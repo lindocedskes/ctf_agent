@@ -1,0 +1,3 @@
+display_name: CTF Web
+short_description: Structured workflow for CTF web challenges
+default_prompt: Analyze this CTF web challenge with the ctf-web workflow. Start with stack detection, routes, input surfaces, and the highest-value exploit hypotheses.
